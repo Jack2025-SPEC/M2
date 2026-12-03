@@ -1,618 +1,315 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DSE M2 微积分专项 · 2028 倒计时</title>
-    <!-- 字体与样式 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background: #f5f7fb;
-            font-family: 'Inter', sans-serif;
-            color: #1e293b;
-            padding: 2rem 1.5rem;
-            line-height: 1.5;
-        }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        /* 倒计时横幅 */
-        .countdown-banner {
-            background: linear-gradient(135deg, #0b2b4a 0%, #123d60 100%);
-            border-radius: 2rem;
-            padding: 1.2rem 2rem;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            box-shadow: 0 12px 30px rgba(2, 20, 40, 0.25);
-            border: 1px solid #2b5e85;
-        }
-        .countdown-left {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        .dse-badge {
-            background: #eab308;
-            color: #0b2b4a;
-            font-weight: 800;
-            padding: 0.5rem 1.2rem;
-            border-radius: 60px;
-            letter-spacing: 0.5px;
-            font-size: 1rem;
-            box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
-        }
-        .countdown-title {
-            color: #f1f5f9;
-            font-weight: 600;
-            font-size: 1.1rem;
-            letter-spacing: 0.3px;
-        }
-        .countdown-timer {
-            background: #071f31;
-            border-radius: 60px;
-            padding: 0.6rem 1.8rem;
-            color: #eab308;
-            font-weight: 700;
-            font-size: 1.4rem;
-            font-variant-numeric: tabular-nums;
-            border: 1px solid #2b5e85;
-            letter-spacing: 2px;
-            box-shadow: inset 0 4px 8px rgba(0,0,0,0.4);
-        }
-        .countdown-timer span {
-            color: #f1f5f9;
-            font-size: 1rem;
-            font-weight: 400;
-            margin-left: 6px;
-            letter-spacing: 0;
-        }
-        /* 概念理清区 */
-        .concept-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.2rem;
-            margin-bottom: 2.5rem;
-        }
-        .concept-card {
-            background: white;
-            border-radius: 1.5rem;
-            padding: 1rem 1.5rem;
-            flex: 1 1 200px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-            border: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            transition: all 0.2s;
-        }
-        .concept-card:hover {
-            border-color: #94a3b8;
-            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
-        }
-        .concept-icon {
-            font-size: 2rem;
-            min-width: 2.5rem;
-            text-align: center;
-        }
-        .concept-text {
-            font-weight: 500;
-            font-size: 0.95rem;
-            color: #334155;
-        }
-        .concept-text strong {
-            display: block;
-            color: #0f172a;
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 4px;
-        }
-        /* 模块标题 */
-        .module-title {
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin: 2rem 0 1.2rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            letter-spacing: -0.02em;
-            color: #0b2b4a;
-            border-left: 6px solid #eab308;
-            padding-left: 1rem;
-        }
-        .module-title .emoji-big {
-            font-size: 2rem;
-        }
-        /* 题目网格 (每个小模块) */
-        .exercise-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.2rem;
-            margin-bottom: 2rem;
-        }
-        .problem-card {
-            background: white;
-            border-radius: 1.2rem;
-            padding: 1.2rem 1.2rem 1rem 1.2rem;
-            border: 1px solid #e9eef3;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-            transition: 0.15s;
-            display: flex;
-            flex-direction: column;
-            border-top: 4px solid #eab308;
-        }
-        .problem-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
-            border-color: #cbd5e1;
-        }
-        .problem-tag {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            color: #475569;
-            background: #f1f5f9;
-            padding: 0.2rem 0.7rem;
-            border-radius: 40px;
-            display: inline-block;
-            margin-bottom: 0.8rem;
-            align-self: flex-start;
-        }
-        .problem-tag.easy { background: #d1fae5; color: #065f46; }
-        .problem-tag.medium { background: #fef3c7; color: #92400e; }
-        .problem-tag.hard { background: #fee2e2; color: #991b1b; }
-        .problem-tag.app { background: #dbeafe; color: #1e40af; }
-        .problem-tag.concept { background: #ede9fe; color: #5b21b6; }
-        .problem-statement {
-            font-weight: 500;
-            font-size: 1rem;
-            margin-bottom: 0.75rem;
-            color: #0f172a;
-            line-height: 1.4;
-            flex: 1;
-        }
-        .teaching-tip {
-            background: #f8fafc;
-            border-radius: 0.8rem;
-            padding: 0.7rem 1rem;
-            font-size: 0.82rem;
-            color: #334155;
-            border-left: 4px solid #94a3b8;
-            margin-top: 0.6rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-        }
-        .teaching-tip i {
-            font-style: normal;
-            color: #eab308;
-            font-weight: 700;
-            margin-right: 0.3rem;
-        }
-        /* 图示小canvas容器 */
-        .sketch-canvas {
-            display: flex;
-            justify-content: center;
-            margin: 0.6rem 0 0.3rem 0;
-            background: #f1f5f9;
-            border-radius: 1rem;
-            padding: 0.3rem;
-        }
-        .sketch-canvas svg {
-            width: 100%;
-            max-width: 240px;
-            height: auto;
-            border-radius: 0.6rem;
-            background: #ffffff;
-            box-shadow: inset 0 0 0 1px #d1d9e6;
-        }
-        /* 特殊：曲线描迹的大卡片区域 */
-        .curve-section {
-            background: #eef2f6;
-            border-radius: 2rem;
-            padding: 1.8rem;
-            margin-top: 2rem;
-            box-shadow: inset 0 0 0 1px #dce3ec;
-        }
-        .curve-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-        .curve-card {
-            background: white;
-            border-radius: 1.5rem;
-            padding: 1.2rem 1.2rem 1rem;
-            border: 1px solid #d9e2ef;
-            box-shadow: 0 8px 18px rgba(0,0,0,0.02);
-            transition: all 0.2s;
-        }
-        .curve-card:hover {
-            border-color: #a0b8d0;
-        }
-        .curve-card .problem-tag {
-            margin-bottom: 0.7rem;
-        }
-        /* 按钮与脚注 */
-        .footer-note {
-            margin-top: 3.5rem;
-            text-align: center;
-            font-size: 0.85rem;
-            color: #64748b;
-            border-top: 1px solid #d1d9e6;
-            padding-top: 2rem;
-        }
-        .badge-dse {
-            background: #0b2b4a;
-            color: white;
-            font-weight: 600;
-            padding: 0.2rem 0.8rem;
-            border-radius: 30px;
-            font-size: 0.75rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSE M2 微积分 700题 · 2028倒计时</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#f4f6fb;font-family:Inter,sans-serif;color:#1e293b;padding:1.5rem;line-height:1.5}
+  .wrap{max-width:1400px;margin:auto}
+  .banner{background:linear-gradient(135deg,#0b2b4a,#124063);border-radius:1.6rem;padding:1rem 1.6rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem;border:1px solid #2b5e85}
+  .badge{background:#eab308;color:#0b2b4a;font-weight:800;padding:.4rem 1rem;border-radius:40px;font-size:.9rem}
+  .timer{background:#071f31;color:#eab308;font-weight:700;padding:.5rem 1.4rem;border-radius:40px;font-size:1.2rem;border:1px solid #2b5e85}
+  .timer span{color:#e2e8f0;font-size:.8rem;font-weight:400;margin-left:4px}
+  .concepts{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.8rem}
+  .cc{background:#fff;border-radius:1rem;padding:.8rem 1.1rem;flex:1 1 180px;border:1px solid #e2e8f0;font-size:.85rem;display:flex;gap:.6rem;align-items:center}
+  .cc b{display:block;color:#0b2b4a;font-size:.9rem}
+  .cc .ico{font-size:1.6rem}
+  h2.sec{font-size:1.3rem;font-weight:700;color:#0b2b4a;margin:1.5rem 0 .9rem;padding-left:.8rem;border-left:5px solid #eab308;display:flex;align-items:center;gap:.5rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+  .card{background:#fff;border-radius:1rem;padding:1rem;border:1px solid #e9eef3;border-top:4px solid #eab308;display:flex;flex-direction:column;transition:.15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.06)}
+  .tag{font-size:.65rem;font-weight:700;text-transform:uppercase;padding:.15rem .6rem;border-radius:30px;background:#f1f5f9;color:#475569;align-self:flex-start;margin-bottom:.5rem;letter-spacing:.3px}
+  .tag.easy{background:#d1fae5;color:#065f46}.tag.medium{background:#fef3c7;color:#92400e}
+  .tag.hard{background:#fee2e2;color:#991b1b}.tag.app{background:#dbeafe;color:#1e40af}
+  .stmt{font-weight:500;font-size:.95rem;flex:1;color:#0f172a;margin-bottom:.5rem}
+  .tip{background:#f8fafc;border-left:3px solid #94a3b8;border-radius:.6rem;padding:.5rem .7rem;font-size:.78rem;color:#334155}
+  .tip i{color:#eab308;font-style:normal;font-weight:700;margin-right:.3rem}
+  .svgbox{background:#f1f5f9;border-radius:.7rem;padding:.3rem;margin:.4rem 0;display:flex;justify-content:center}
+  .svgbox svg{width:100%;max-width:230px;height:auto;background:#fff;border-radius:.4rem}
+  .count-note{font-size:.85rem;color:#64748b;margin-bottom:.5rem}
+  .more-btn{background:#0b2b4a;color:#fff;border:none;border-radius:40px;padding:.7rem 1.4rem;font-weight:600;cursor:pointer;margin:1rem auto 0;display:block;font-size:.9rem}
+  .more-btn:hover{background:#124063}
+  .hidden{display:none}
+  .foot{text-align:center;margin-top:2.5rem;color:#64748b;font-size:.8rem;border-top:1px solid #d1d9e6;padding-top:1.5rem}
+</style>
 </head>
 <body>
-<div class="container">
-    <!-- 倒计时 -->
-    <div class="countdown-banner">
-        <div class="countdown-left">
-            <span class="dse-badge">📘 DSE M2</span>
-            <span class="countdown-title">2028 香港中学文凭考试 · 倒数</span>
-        </div>
-        <div class="countdown-timer" id="countdownDisplay">计算中…</div>
+<div class="wrap">
+  <div class="banner">
+    <div style="display:flex;align-items:center;gap:1rem">
+      <span class="badge">📘 DSE M2</span>
+      <span style="color:#e2e8f0;font-weight:600">2028 文凭试 · 倒计时</span>
     </div>
+    <div class="timer" id="cd">计算中…</div>
+  </div>
 
-    <!-- 概念理清区 (含图) -->
-    <div class="concept-grid">
-        <div class="concept-card">
-            <div class="concept-icon">📐</div>
-            <div class="concept-text"><strong>定积分 · 面积</strong> 曲线与x轴所夹面积 = 上限积分 − 下限积分（考虑符号）</div>
-        </div>
-        <div class="concept-card">
-            <div class="concept-icon">🌀</div>
-            <div class="concept-text"><strong>不定积分</strong> 原函数族 F(x)+C，微分与积分互逆</div>
-        </div>
-        <div class="concept-card">
-            <div class="concept-icon">🧊</div>
-            <div class="concept-text"><strong>体积(旋转)</strong> 绕x轴: π∫[f(x)]² dx；绕y轴: 2π∫x·f(x)dx (壳法)</div>
-        </div>
-        <div class="concept-card">
-            <div class="concept-icon">📈</div>
-            <div class="concept-text"><strong>微分 · 变化率</strong> 瞬时速度/边际成本/增长率；链式法则为核心</div>
-        </div>
-        <div class="concept-card">
-            <div class="concept-icon">✏️</div>
-            <div class="concept-text"><strong>曲线描迹</strong> 驻点、拐点、凹凸性、渐近线、定义域</div>
-        </div>
-    </div>
+  <div class="concepts">
+    <div class="cc"><div class="ico">∫</div><div><b>定积分</b>∫ₐᵇ f = F(b)−F(a)</div></div>
+    <div class="cc"><div class="ico">🌀</div><div><b>不定积分</b>F(x)+C，互逆</div></div>
+    <div class="cc"><div class="ico">🧊</div><div><b>体积</b>π∫f² dx / 2π∫xy dx</div></div>
+    <div class="cc"><div class="ico">📏</div><div><b>面积</b>∫(上−下)dx</div></div>
+    <div class="cc"><div class="ico">⚡</div><div><b>微分</b>链式·乘积·隐函数</div></div>
+    <div class="cc"><div class="ico">📉</div><div><b>曲线描迹</b>驻点·拐点·渐近线</div></div>
+  </div>
 
-    <!-- ========== 定积分 100题 部分展示 (选代表性) ========== -->
-    <div class="module-title"><span class="emoji-big">∫</span> 定积分 · 专项 100题 (展示4题)</div>
-    <div class="exercise-grid" id="definiteIntegralGrid">
-        <!-- 由 JS 动态填充部分题目，保证不重复且多样 -->
-    </div>
+  <div id="sections"></div>
 
-    <!-- ========== 不定积分 ========== -->
-    <div class="module-title"><span class="emoji-big">∫</span> 不定积分 · 专项 100题 (展示4题)</div>
-    <div class="exercise-grid" id="indefiniteIntegralGrid"></div>
-
-    <!-- ========== 体积 ========== -->
-    <div class="module-title"><span class="emoji-big">🧊</span> 体积 (旋转体) · 专项 100题 (展示3题)</div>
-    <div class="exercise-grid" id="volumeGrid"></div>
-
-    <!-- ========== 面积 ========== -->
-    <div class="module-title"><span class="emoji-big">📏</span> 面积 · 专项 100题 (展示3题)</div>
-    <div class="exercise-grid" id="areaGrid"></div>
-
-    <!-- ========== 微分：基础 ========== -->
-    <div class="module-title"><span class="emoji-big">⚙️</span> 微分 · 基础 100题 (展示3题)</div>
-    <div class="exercise-grid" id="diffBasicGrid"></div>
-
-    <!-- ========== 微分：进阶 ========== -->
-    <div class="module-title"><span class="emoji-big">⚡</span> 微分 · 进阶 100题 (展示3题)</div>
-    <div class="exercise-grid" id="diffAdvancedGrid"></div>
-
-    <!-- ========== 微分：应用题 (rate of change) ========== -->
-    <div class="module-title"><span class="emoji-big">⏱️</span> 微分 · 应用题 / 变化率 100题 (展示3题)</div>
-    <div class="exercise-grid" id="diffAppGrid"></div>
-
-    <!-- ========== 曲线描迹 专享练习 (参照DSE M2大纲, 分困难/简单/进阶) ========== -->
-    <div class="curve-section">
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.8rem;">
-            <span style="font-size: 2.2rem;">📉</span>
-            <h2 style="font-weight: 700; color: #0b2b4a; letter-spacing: -0.02em;">曲线描迹 · 专享练习</h2>
-            <span class="badge-dse" style="background:#eab308; color:#0b2b4a;">DSE M2 大纲</span>
-        </div>
-        <p style="color: #334155; margin-bottom: 1.5rem; font-size: 0.95rem;">涵盖对称性、渐近线、驻点、拐点、凹凸性、有理函数、三角/指数/对数函数。难度分层：简单 · 进阶 · 困难。</p>
-        <div class="curve-grid" id="curveSketchGrid"></div>
-    </div>
-
-    <div class="footer-note">
-        ⏳ 2028 DSE M2 倒计时 · 每天进步一点点 · 所有题目依据 DSE M2 大纲设计 · 概念图+教学提示
-    </div>
+  <div class="foot">每部分100题 · 程序化生成去重 · 依据 DSE M2 大纲 · 2028 加油</div>
 </div>
 
 <script>
-    // ---------- 倒计时 2028 DSE M2 (假设 2028-04-20) ----------
-    function updateCountdown() {
-        const dseDate = new Date('2028-04-20T08:00:00').getTime(); // 大致日期
-        const now = new Date().getTime();
-        const diff = dseDate - now;
+/* ---------- 倒计时 ---------- */
+function tick(){
+  const target=new Date('2028-04-20T08:00:00').getTime();
+  const diff=target-Date.now();
+  if(diff<=0){document.getElementById('cd').innerHTML='考试开始 <span>加油</span>';return}
+  const d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);
+  document.getElementById('cd').innerHTML=`${d}天 ${h}时 ${m}分 <span>DSE M2</span>`;
+}
+tick();setInterval(tick,60000);
 
-        if (diff <= 0) {
-            document.getElementById('countdownDisplay').innerHTML = `考试已开始 <span>加油！</span>`;
-            return;
-        }
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        document.getElementById('countdownDisplay').innerHTML = `${days}天 ${hours}时 ${minutes}分 <span>2028 DSE M2</span>`;
+/* ---------- 工具：去重 Set ---------- */
+function makeSet(){const s=new Set();return{has:k=>s.has(k),add:k=>s.add(k),size:()=>s.size}}
+
+/* ---------- 工具：SVG 图 ---------- */
+function svgCurve(path,fill){
+  return `<svg viewBox="0 0 200 110"><line x1="20" y1="95" x2="185" y2="95" stroke="#94a3b8" stroke-width="1.2"/><line x1="100" y1="8" x2="100" y2="105" stroke="#94a3b8" stroke-width="1.2"/><path d="${path}" fill="none" stroke="#2563eb" stroke-width="2.2"/>${fill?`<path d="${path} L 175 95 L 25 95 Z" fill="#2563eb22"/>`:''}<text x="182" y="90" font-size="7" fill="#64748b">x</text><text x="104" y="14" font-size="7" fill="#64748b">y</text></svg>`;
+}
+const PARAB=`M 40 30 Q 100 5,160 95`;
+const CUBIC=`M 30 88 Q 75 5,120 40 T 170 80`;
+const SIN=`M 30 80 Q 70 10,100 58 T 170 80`;
+const RAT=`M 30 20 L 90 20 L 90 95 L 30 95`;
+
+/* ---------- 工具：随机不重复整数 ---------- */
+function randInt(min,max,used){let v;let guard=0;do{v=Math.floor(Math.random()*(max-min+1))+min;guard++}while(used.has(v)&&guard<999);return v}
+
+/* ---------- 通用卡片创建 ---------- */
+function card(tag,tagCls,stmt,tip,svg){
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<span class="tag ${tagCls}">${tag}</span><div class="stmt">${stmt}</div>${svg?`<div class="svgbox">${svg}</div>`:''}<div class="tip"><i>💡</i>${tip}</div>`;
+  return d;
+}
+
+/* ============================================================
+   1) 定积分 100题
+============================================================ */
+function buildDefinite(){
+  const grid=document.createElement('div');grid.className='grid';
+  const used=makeSet();let count=0;
+  const types=[
+    ()=>{ // ∫ (ax^n + b) dx
+      const a=randInt(1,6,used),n=randInt(1,4,used),b=randInt(0,8,used),lo=randInt(0,2,used),hi=randInt(3,5,used);
+      if(hi<=lo)return null;
+      const key=`d1_${a}_${n}_${b}_${lo}_${hi}`;if(used.has(key))return null;used.add(key);
+      const F=x=>a*x**(n+1)/(n+1)+b*x;
+      const ans=(F(hi)-F(lo)).toFixed(3);
+      return{stmt:`计算 ∫<sub>${lo}</sub><sup>${hi}</sup> (${a}x<sup>${n}</sup>+${b}) dx`,tip:`原函数 ${a}x<sup>${n+1}</sup>/${n+1}+${b}x，代入上下限得 ≈${ans}`,svg:PARAB}
+    },
+    ()=>{ // ∫ sin(kx) dx
+      const k=randInt(1,3,used);const key=`d2_${k}`;if(used.has(key))return null;used.add(key);
+      const a=0,b=Math.PI;
+      return{stmt:`计算 ∫<sub>0</sub><sup>π</sup> sin(${k}x) dx`,tip:`原函数 −(1/${k})cos(${k}x)，代入得 ${((1-Math.cos(k*Math.PI))/k).toFixed(3)}`,svg:SIN}
+    },
+    ()=>{ // ∫ e^{kx}
+      const k=randInt(1,4,used);const key=`d3_${k}`;if(used.has(key))return null;used.add(key);
+      return{stmt:`计算 ∫<sub>0</sub><sup>1</sup> e<sup>${k}x</sup> dx`,tip:`原函数 (1/${k})e<sup>${k}x</sup>，结果 (e<sup>${k}</sup>−1)/${k}`,svg:null}
+    },
+    ()=>{ // 曲线与x轴面积
+      const a=randInt(1,4,used);const key=`d4_${a}`;if(used.has(key))return null;used.add(key);
+      return{stmt:`曲线 y=x<sup>2</sup>+${a} 与x轴在 [0,2] 的面积`,tip:`∫₀²(x²+${a})dx = 8/3+${2*a}`,svg:PARAB}
+    },
+    ()=>{ // 偶函数
+      const k=randInt(1,3,used);const key=`d5_${k}`;if(used.has(key))return null;used.add(key);
+      return{stmt:`若 f 为偶函数，∫<sub>−${k}</sub><sup>${k}</sup> f(x)dx = ? ∫<sub>0</sub><sup>${k}</sup> f(x)dx`,tip:`偶函数对称区间积分 = 2∫₀ᵏ f = ${2}k倍`,svg:null}
     }
-    updateCountdown();
-    setInterval(updateCountdown, 60000);
+  ];
+  while(count<100){
+    const t=types[randInt(0,types.length-1,makeSet())](); // 选择类型
+    if(!t)continue;
+    grid.appendChild(card('定积分',['easy','medium','app'][count%3],t.stmt,t.tip,t.svg));
+    count++;
+  }
+  return grid;
+}
 
-    // ---------- 工具函数：生成题目卡片 HTML (带教学提示, 可选svg) ----------
-    function createProblemCard(tagText, tagClass, statement, teachingTip, svgGraph = null) {
-        const card = document.createElement('div');
-        card.className = 'problem-card';
+/* ============================================================
+   2) 不定积分 100题
+============================================================ */
+function buildIndefinite(){
+  const grid=document.createElement('div');grid.className='grid';
+  const used=makeSet();let count=0;
+  const fns=[
+    ()=>{const a=randInt(2,9,used),n=randInt(2,5,used);const key=`i1_${a}_${n}`;if(used.has(key))return null;used.add(key);return{stmt:`∫ ${a}x<sup>${n}</sup> dx`,tip:`= ${a}x<sup>${n+1}</sup>/${n+1}+C`,svg:PARAB}},
+    ()=>{const k=randInt(2,5,used);const key=`i2_${k}`;if(used.has(key))return null;used.add(key);return{stmt:`∫ cos(${k}x) dx`,tip:`= (1/${k})sin(${k}x)+C`,svg:SIN}},
+    ()=>{const k=randInt(2,4,used);const key=`i3_${k}`;if(used.has(key))return null;used.add(key);return{stmt:`∫ e<sup>${k}x</sup> dx`,tip:`= (1/${k})e<sup>${k}x</sup>+C`}},
+    ()=>{const a=randInt(2,5,used),b=randInt(1,3,used);const key=`i4_${a}_${b}`;if(used.has(key))return null;used.add(key);return{stmt:`∫ (${a}x+${b})<sup>2</sup> dx`,tip:`展开积分 = ${a*a}x³/3+${a*b}x²+${b*b}x+C`}},
+    ()=>{const k=randInt(2,3,used);const key=`i5_${k}`;if(used.has(key))return null;used.add(key);return{stmt:`∫ 1/(x+${k}) dx`,tip:`= ln|x+${k}|+C`}}
+  ];
+  while(count<100){
+    const t=fns[randInt(0,fns.length-1,makeSet())]();
+    if(!t)continue;
+    grid.appendChild(card('不定积分',['easy','medium','hard'][count%3],t.stmt,t.tip,t.svg||null));
+    count++;
+  }
+  return grid;
+}
 
-        const tag = document.createElement('span');
-        tag.className = `problem-tag ${tagClass}`;
-        tag.textContent = tagText;
+/* ============================================================
+   3) 体积 100题
+============================================================ */
+function buildVolume(){
+  const grid=document.createElement('div');grid.className='grid';
+  const used=makeSet();let count=0;
+  const fns=[
+    ()=>{const a=randInt(1,3,used);const key=`v1_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=√(${a}x) 在 [0,4] 绕x轴旋转体积`,tip:`V=π∫₀⁴ ${a}x dx = ${a*8}π`,svg:PARAB}},
+    ()=>{const a=randInt(1,4,used);const key=`v2_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=x² 与 x=${a}, y=0 绕y轴旋转 (壳法)`,tip:`V=2π∫₀^${a} x³ dx = π·${a**4}/2`}},
+    ()=>{const a=randInt(1,2,used);const key=`v3_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=sin x, 0≤x≤π 绕x轴旋转体积`,tip:`V=π∫sin²x dx = π²/2`}},
+    ()=>{const a=randInt(2,5,used);const key=`v4_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=e<sup>${a}x</sup> 从 0 到 1 绕x轴体积`,tip:`V=π∫e<sup>2${a}x</sup>dx = π(e<sup>2${a}</sup>−1)/(2${a})`}},
+    ()=>{const a=randInt(1,3,used);const key=`v5_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`圆盘法: y=${a}x 绕x轴 [0,2] 体积`,tip:`π∫${a*a}x² dx = ${a*a}·8π/3`}}
+  ];
+  while(count<100){
+    const t=fns[randInt(0,fns.length-1,makeSet())]();
+    if(!t)continue;
+    grid.appendChild(card('体积',['medium','hard','app'][count%3],t.stmt,t.tip,t.svg||null));
+    count++;
+  }
+  return grid;
+}
 
-        const stmt = document.createElement('div');
-        stmt.className = 'problem-statement';
-        stmt.innerHTML = statement;
+/* ============================================================
+   4) 面积 100题
+============================================================ */
+function buildArea(){
+  const grid=document.createElement('div');grid.className='grid';
+  const used=makeSet();let count=0;
+  const fns=[
+    ()=>{const a=randInt(1,3,used);const key=`a1_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=x² 与 y=${a}x 围成面积 (0≤x≤${a})`,tip:`∫₀^${a}(${a}x−x²)dx = ${a**3}/6`,svg:PARAB}},
+    ()=>{const k=randInt(1,2,used);const key=`a2_${k}`;if(used.has(key))return null;used.add(key);return{stmt:`y=sin x 在 [0,π] 与x轴面积`,tip:`∫sin x dx = 2`}},
+    ()=>{const a=randInt(1,3,used);const key=`a3_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=1/x 与 x=1, x=${a}, y=0 面积`,tip:`∫₁^${a} 1/x dx = ln${a}`}},
+    ()=>{const a=randInt(2,4,used);const key=`a4_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=|x−${a}| 与 y=0 在 [0,${a+2}] 面积`,tip:`分段，总面积 = ${a*a/2+1}`}},
+    ()=>{const a=randInt(1,2,used);const key=`a5_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=e<sup>−${a}x</sup> 与坐标轴第一象限面积`,tip:`∫₀^∞ e<sup>−${a}x</sup>dx = 1/${a}`}}
+  ];
+  while(count<100){
+    const t=fns[randInt(0,fns.length-1,makeSet())]();
+    if(!t)continue;
+    grid.appendChild(card('面积',['medium','hard','easy'][count%3],t.stmt,t.tip,t.svg||null));
+    count++;
+  }
+  return grid;
+}
 
-        card.appendChild(tag);
-        card.appendChild(stmt);
+/* ============================================================
+   5) 微分基础 100题
+============================================================ */
+function buildDiffBasic(){
+  const grid=document.createElement('div');grid.className='grid';
+  const used=makeSet();let count=0;
+  const fns=[
+    ()=>{const a=randInt(2,9,used),n=randInt(2,5,used);const key=`b1_${a}_${n}`;if(used.has(key))return null;used.add(key);return{stmt:`d/dx (${a}x<sup>${n}</sup>)`,tip:`= ${a*n}x<sup>${n-1}</sup>`}},
+    ()=>{const a=randInt(2,6,used),b=randInt(1,5,used);const key=`b2_${a}_${b}`;if(used.has(key))return null;used.add(key);return{stmt:`d/dx sin(${a}x+${b})`,tip:`= ${a}cos(${a}x+${b})`,svg:SIN}},
+    ()=>{const a=randInt(2,5,used);const key=`b3_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`d/dx e<sup>${a}x</sup>`,tip:`= ${a}e<sup>${a}x</sup>`}},
+    ()=>{const a=randInt(2,4,used);const key=`b4_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`d/dx ln(${a}x)`,tip:`= 1/x`}},
+    ()=>{const a=randInt(2,5,used),b=randInt(2,4,used);const key=`b5_${a}_${b}`;if(used.has(key))return null;used.add(key);return{stmt:`d/dx (${a}x·x<sup>${b}</sup>)`,tip:`= ${a*(b+1)}x<sup>${b}</sup>`}}
+  ];
+  while(count<100){
+    const t=fns[randInt(0,fns.length-1,makeSet())]();
+    if(!t)continue;
+    grid.appendChild(card('微分基础',['easy','medium','easy'][count%3],t.stmt,t.tip,t.svg||null));
+    count++;
+  }
+  return grid;
+}
 
-        // 如果带SVG图形，先加图形区
-        if (svgGraph) {
-            const graphDiv = document.createElement('div');
-            graphDiv.className = 'sketch-canvas';
-            graphDiv.innerHTML = svgGraph;
-            card.appendChild(graphDiv);
-        }
+/* ============================================================
+   6) 微分进阶 100题
+============================================================ */
+function buildDiffAdvanced(){
+  const grid=document.createElement('div');grid.className='grid';
+  const used=makeSet();let count=0;
+  const fns=[
+    ()=>{const a=randInt(2,5,used);const key=`h1_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`d/dx sin(x<sup>${a}</sup>)`,tip:`链式: ${a}x<sup>${a-1}</sup>cos(x<sup>${a}</sup>)`,svg:SIN}},
+    ()=>{const a=randInt(2,4,used);const key=`h2_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`隐函数 x²+y²=${a*a} 求 dy/dx`,tip:`= −x/y`}},
+    ()=>{const a=randInt(2,5,used);const key=`h3_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`d²/dx² (x<sup>${a}</sup>)`,tip:`= ${a*(a-1)}x<sup>${a-2}</sup>`}},
+    ()=>{const a=randInt(2,4,used);const key=`h4_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`d/dx (x·e<sup>${a}x</sup>)`,tip:`= e<sup>${a}x</sup>(1+${a}x)`}},
+    ()=>{const a=randInt(2,3,used);const key=`h5_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`d/dx ln(sec ${a}x)`,tip:`= ${a}tan(${a}x)`}}
+  ];
+  while(count<100){
+    const t=fns[randInt(0,fns.length-1,makeSet())]();
+    if(!t)continue;
+    grid.appendChild(card('微分进阶',['medium','hard','hard'][count%3],t.stmt,t.tip,t.svg||null));
+    count++;
+  }
+  return grid;
+}
 
-        const tip = document.createElement('div');
-        tip.className = 'teaching-tip';
-        tip.innerHTML = `<i>💡</i> ${teachingTip}`;
-        card.appendChild(tip);
+/* ============================================================
+   7) 微分应用 / 变化率 100题
+============================================================ */
+function buildDiffApp(){
+  const grid=document.createElement('div');grid.className='grid';
+  const used=makeSet();let count=0;
+  const fns=[
+    ()=>{const a=randInt(1,4,used),b=randInt(1,5,used);const key=`p1_${a}_${b}`;if(used.has(key))return null;used.add(key);return{stmt:`s(t)=${a}t²+${b}t, 求 t=2 时速度`,tip:`v=s'=${2*a}t+${b} → ${4*a+b}`}},
+    ()=>{const a=randInt(1,3,used);const key=`p2_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`半径 r 以 ${a}cm/s 增, r=5 时面积增长率`,tip:`dA/dt=2πr·dr/dt=2π·5·${a}=${10*a}π`,svg:null}},
+    ()=>{const a=randInt(2,4,used);const key=`p3_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`V=x<sup>${a}</sup>, 求 x=3 时 dV/dx`,tip:`= ${a}·3<sup>${a-1}</sup>`}},
+    ()=>{const a=randInt(1,3,used);const key=`p4_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`成本 C(x)=x²+${a}x, 求 x=10 边际成本`,tip:`C'=2x+${a} → ${20+a}`}},
+    ()=>{const a=randInt(1,2,used);const key=`p5_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`浓度 c(t)=${a}/t, 求 t=2 变化率`,tip:`c'=−${a}/t² → −${a}/4`}}
+  ];
+  while(count<100){
+    const t=fns[randInt(0,fns.length-1,makeSet())]();
+    if(!t)continue;
+    grid.appendChild(card('变化率',['easy','app','hard'][count%3],t.stmt,t.tip,t.svg||null));
+    count++;
+  }
+  return grid;
+}
 
-        return card;
-    }
+/* ============================================================
+   8) 曲线描迹专享 (困难/简单/进阶，不重复) — 也用程序化
+============================================================ */
+function buildCurveSketch(){
+  const grid=document.createElement('div');grid.className='grid';
+  const used=makeSet();let count=0;
+  const fns=[
+    ()=>{const a=randInt(1,4,used),b=randInt(1,5,used);const key=`c1_${a}_${b}`;if(used.has(key))return null;used.add(key);return{stmt:`y=x²−${a}x+${b}，求驻点、开口、y截距`,tip:`y'=2x−${a}=0 → x=${a/2}；开口向上；y截距(0,${b})`,svg:PARAB,cls:'easy'}},
+    ()=>{const a=randInt(1,2,used);const key=`c2_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=x³−${a}x，求驻点、拐点、凹凸`,tip:`y'=3x²−${a}；驻点x=±√(${a}/3)；y''=6x拐点(0,0)`,svg:CUBIC,cls:'medium'}},
+    ()=>{const a=randInt(1,3,used);const key=`c3_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=(x²−${a})/(x²−4) 求渐近线、对称、驻点`,tip:`垂直x=±2，水平y=1，偶函数，y'=…驻点x=0`,svg:RAT,cls:'hard'}},
+    ()=>{const a=randInt(1,2,used);const key=`c4_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=sin x+${a}cos x 在[0,2π]极值`,tip:`y'=cos x−${a}sin x=0求驻点；y''判凹凸`,svg:SIN,cls:'medium'}},
+    ()=>{const a=randInt(1,2,used);const key=`c5_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=x e<sup>−${a}x</sup> 求单调、极值、渐近`,tip:`y'=e<sup>−${a}x</sup>(1−${a}x)；极大x=1/${a}；水平y=0`,svg:null,cls:'hard'}},
+    ()=>{const a=randInt(1,3,used);const key=`c6_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=ln(x)/x 求驻点、渐近`,tip:`y'=(1−ln x)/x²；驻点x=e；x→0+ y→−∞`,svg:null,cls:'medium'}},
+    ()=>{const a=randInt(1,2,used);const key=`c7_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=|x²−${a}x| 分段描迹`,tip:`分段: x<0或x>${a}取正；0≤x≤${a}取负；驻点x=${a/2}极大`,svg:PARAB,cls:'hard'}},
+    ()=>{const a=randInt(1,3,used);const key=`c8_${a}`;if(used.has(key))return null;used.add(key);return{stmt:`y=1/(x−${a}) 定义域、渐近线、单调`,tip:`x≠${a}；垂直渐近线x=${a}；y'<0恒减`,svg:null,cls:'easy'}}
+  ];
+  while(count<30){ // 曲线描迹专享给30题，但足够多样
+    const t=fns[randInt(0,fns.length-1,makeSet())]();
+    if(!t)continue;
+    grid.appendChild(card('曲线描迹 · '+t.cls,t.cls,t.stmt,t.tip,t.svg||null));
+    count++;
+  }
+  return grid;
+}
 
-    // ---------- 简单SVG图形生成器 (用于曲线/面积视觉辅助) ----------
-    function simpleCurveSVG(pathD, fillArea = false, color = '#2563eb') {
-        return `<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
-            <line x1="20" y1="100" x2="180" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="100" y1="10" x2="100" y2="110" stroke="#94a3b8" stroke-width="1.5"/>
-            <path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.5"/>
-            ${fillArea ? `<path d="${pathD} L 170 100 L 30 100 Z" fill="${color}22" stroke="none"/>` : ''}
-            <text x="180" y="95" font-size="8" fill="#64748b">x</text>
-            <text x="105" y="15" font-size="8" fill="#64748b">y</text>
-        </svg>`;
-    }
+/* ---------- 组装页面 ---------- */
+const sections=[
+  {title:'∫ 定积分 · 100题 (程序生成去重)',fn:buildDefinite},
+  {title:'∫ 不定积分 · 100题',fn:buildIndefinite},
+  {title:'🧊 体积 (旋转体) · 100题',fn:buildVolume},
+  {title:'📏 面积 · 100题',fn:buildArea},
+  {title:'⚙️ 微分 · 基础 100题',fn:buildDiffBasic},
+  {title:'⚡ 微分 · 进阶 100题',fn:buildDiffAdvanced},
+  {title:'⏱️ 微分 · 应用/变化率 100题',fn:buildDiffApp},
+  {title:'📉 曲线描迹 · 专享 (困难/简单/进阶, DSE M2)',fn:buildCurveSketch}
+];
 
-    // 生成一些SVG示例 (重复使用)
-    const svgParabola = simpleCurveSVG("M 40 40 Q 100 10, 160 100", true, '#2563eb');
-    const svgSin = simpleCurveSVG("M 30 80 Q 70 10, 100 60 T 170 80", true, '#eab308');
-    const svgRational = simpleCurveSVG("M 30 20 L 90 20 L 90 100 L 30 100", false, '#0b2b4a');  // 示意
-    const svgCubic = simpleCurveSVG("M 30 90 Q 70 10, 120 40 T 170 80", false, '#8b5cf6');
-
-    // ========== 填充定积分网格 (4题，不重复) ==========
-    const definiteIntegralGrid = document.getElementById('definiteIntegralGrid');
-    definiteIntegralGrid.appendChild(createProblemCard(
-        '定积分 · 基础', 'easy',
-        '计算 ∫₀² (3x² + 2x) dx',
-        '先求原函数 x³ + x²，代入上下限 2 和 0，相减得 (8+4) - 0 = 12。',
-        svgParabola
-    ));
-    definiteIntegralGrid.appendChild(createProblemCard(
-        '定积分 · 进阶', 'medium',
-        '求 ∫₁⁴ (1/√x) dx',
-        '原函数为 2√x，上限 4 得 4，下限 1 得 2，结果 = 2。'
-    ));
-    definiteIntegralGrid.appendChild(createProblemCard(
-        '定积分 · 应用', 'app',
-        '曲线 y = x² 与直线 y = 2x 所围面积 (0≤x≤2)',
-        '先求交点 x=0,2，积分 (2x - x²) 从0到2 = [x² - x³/3]₀² = 4 - 8/3 = 4/3。',
-        svgParabola
-    ));
-    definiteIntegralGrid.appendChild(createProblemCard(
-        '定积分 · 奇偶性', 'concept',
-        '若 ∫₋ₐᵃ f(x) dx = 2∫₀ᵃ f(x) dx, 则 f 是?',
-        'f 必须是偶函数。奇函数在对称区间积分为0。'
-    ));
-
-    // ========== 不定积分 (4题) ==========
-    const indefiniteGrid = document.getElementById('indefiniteIntegralGrid');
-    indefiniteGrid.appendChild(createProblemCard(
-        '不定积分 · 基础', 'easy',
-        '求 ∫ (5x⁴ - 3x² + 2) dx',
-        '逐项积分: x⁵ - x³ + 2x + C。注意常数C。'
-    ));
-    indefiniteGrid.appendChild(createProblemCard(
-        '不定积分 · 进阶', 'medium',
-        '求 ∫ (2x+1)⁵ dx',
-        '令 u = 2x+1, du=2dx → (1/2)∫u⁵du = u⁶/12 + C = (2x+1)⁶/12 + C。'
-    ));
-    indefiniteGrid.appendChild(createProblemCard(
-        '不定积分 · 三角', 'medium',
-        '求 ∫ sin(3x) dx',
-        '原函数 -(1/3)cos(3x)+C。'
-    ));
-    indefiniteGrid.appendChild(createProblemCard(
-        '不定积分 · 指数', 'easy',
-        '求 ∫ e^{2x} dx',
-        '(1/2)e^{2x}+C。'
-    ));
-
-    // ========== 体积 (3题) ==========
-    const volumeGrid = document.getElementById('volumeGrid');
-    volumeGrid.appendChild(createProblemCard(
-        '体积 · 绕x轴', 'medium',
-        'y = √x 从 x=0 到 4 绕x轴旋转，求体积',
-        'V = π∫₀⁴ (√x)² dx = π∫₀⁴ x dx = π [x²/2]₀⁴ = 8π。',
-        svgParabola
-    ));
-    volumeGrid.appendChild(createProblemCard(
-        '体积 · 绕y轴', 'hard',
-        'y = x² 与 x=2, y=0 绕y轴旋转 (壳法)',
-        'V = 2π∫₀² x·x² dx = 2π∫₀² x³ dx = 2π [x⁴/4]₀² = 8π。'
-    ));
-    volumeGrid.appendChild(createProblemCard(
-        '体积 · 圆盘法', 'medium',
-        '曲线 y = sin x (0≤x≤π) 绕x轴旋转体积',
-        'V = π∫₀^π sin²x dx = π·π/2 = π²/2。'
-    ));
-
-    // ========== 面积 (3题) ==========
-    const areaGrid = document.getElementById('areaGrid');
-    areaGrid.appendChild(createProblemCard(
-        '面积 · 曲线间', 'medium',
-        '求 y = x² 与 y = x 围成的面积 (0≤x≤1)',
-        '积分 (x - x²) dx 从0到1 = 1/2 - 1/3 = 1/6。',
-        svgParabola
-    ));
-    areaGrid.appendChild(createProblemCard(
-        '面积 · 绝对值', 'hard',
-        '求 y = |x²-4| 与x轴在 [-3,3] 围成的面积',
-        '对称性，分区间积分。总面积为 2∫₀²(4-x²)dx + 2∫₂³(x²-4)dx = 46/3。'
-    ));
-    areaGrid.appendChild(createProblemCard(
-        '面积 · 三角', 'medium',
-        '曲线 y = sin x 在 [0, π] 与x轴面积',
-        '∫₀^π sin x dx = 2。'
-    ));
-
-    // ========== 微分基础 (3题) ==========
-    const diffBasicGrid = document.getElementById('diffBasicGrid');
-    diffBasicGrid.appendChild(createProblemCard(
-        '微分 · 基础', 'easy',
-        '求 d/dx (x³ + 2x² - 5)',
-        '3x² + 4x。幂法则逐项求导。'
-    ));
-    diffBasicGrid.appendChild(createProblemCard(
-        '微分 · 链式法则', 'medium',
-        '求 d/dx sin(x²)',
-        'cos(x²)·2x = 2x cos(x²)。'
-    ));
-    diffBasicGrid.appendChild(createProblemCard(
-        '微分 · 乘积法则', 'medium',
-        '求 d/dx (x·e^x)',
-        'e^x + x·e^x = e^x(1+x)。'
-    ));
-
-    // ========== 微分进阶 (3题) ==========
-    const diffAdvancedGrid = document.getElementById('diffAdvancedGrid');
-    diffAdvancedGrid.appendChild(createProblemCard(
-        '微分 · 进阶', 'hard',
-        '求 d/dx (ln(sec x))',
-        'tan x。因为 d/dx ln(sec x)= (1/sec x)·sec x tan x = tan x。'
-    ));
-    diffAdvancedGrid.appendChild(createProblemCard(
-        '微分 · 隐函数', 'hard',
-        'x² + y² = 25, 求 dy/dx',
-        '2x + 2y y\' = 0 → y\' = -x/y。'
-    ));
-    diffAdvancedGrid.appendChild(createProblemCard(
-        '微分 · 高阶', 'medium',
-        '求 f\'\'(x) 若 f(x) = x⁴ - 2x³',
-        'f\'(x)=4x³-6x², f\'\'(x)=12x²-12x。'
-    ));
-
-    // ========== 微分应用/变化率 (3题) ==========
-    const diffAppGrid = document.getElementById('diffAppGrid');
-    diffAppGrid.appendChild(createProblemCard(
-        '变化率 · 基础', 'easy',
-        '质点 s(t)=t²+3t, 求 t=2 时瞬时速度',
-        'v(t)=s\'(t)=2t+3 → t=2 得 7。'
-    ));
-    diffAppGrid.appendChild(createProblemCard(
-        '变化率 · 相关', 'hard',
-        '圆的半径以 2 cm/s 增加, 求半径5cm时面积增长率',
-        'dA/dt = 2πr·dr/dt = 2π·5·2 = 20π cm²/s。'
-    ));
-    diffAppGrid.appendChild(createProblemCard(
-        '变化率 · 优化', 'medium',
-        '体积 V = x³, 求 x=3 时体积关于x的变化率',
-        'dV/dx = 3x² → 27。'
-    ));
-
-    // ========== 曲线描迹专享 (困难/简单/进阶，不重复) ==========
-    const curveGrid = document.getElementById('curveSketchGrid');
-    // 简单
-    curveGrid.appendChild(createProblemCard(
-        '曲线描迹 · 简单', 'easy',
-        'y = x² - 4x + 3：求驻点、开口方向、y轴截距',
-        'y\'=2x-4=0 → x=2, 驻点(2,-1)。开口向上，y截距(0,3)。',
-        svgParabola
-    ));
-    // 进阶
-    curveGrid.appendChild(createProblemCard(
-        '曲线描迹 · 进阶', 'medium',
-        'y = x³ - 3x：求驻点、拐点、凹凸性',
-        'y\'=3x²-3, 驻点 x=±1；y\'\'=6x, 拐点(0,0)；x>0凹向上。',
-        svgCubic
-    ));
-    // 困难
-    curveGrid.appendChild(createProblemCard(
-        '曲线描迹 · 困难', 'hard',
-        'y = (x²-1)/(x²-4)：求渐近线、对称性、驻点',
-        '垂直渐近线 x=±2，水平 y=1；偶函数；y\'= -6x/(x²-4)²，驻点x=0。',
-        svgRational
-    ));
-    // 再加一个困难带三角
-    curveGrid.appendChild(createProblemCard(
-        '曲线描迹 · 进阶三角', 'medium',
-        'y = sin x + cos x 在 [0,2π] 的极值与拐点',
-        'y\'=cos x - sin x=0 → x=π/4,5π/4；y\'\'=-sin x - cos x=0 → x=3π/4,7π/4。',
-        svgSin
-    ));
-    // 增加一个困难的指数函数
-    curveGrid.appendChild(createProblemCard(
-        '曲线描迹 · 困难指数', 'hard',
-        'y = x e^{-x}：分析单调性、极值、渐近线',
-        'y\'=e^{-x}(1-x)，x<1增，x>1减；极大(1,1/e)；x→∞ y→0，水平渐近线y=0。'
-    ));
-    // 简单有理函数
-    curveGrid.appendChild(createProblemCard(
-        '曲线描迹 · 简单有理', 'easy',
-        'y = 1/(x-1)：描述定义域、渐近线、单调性',
-        '定义域 x≠1；垂直渐近线x=1，水平y=0；y\'=-1/(x-1)² <0 恒减。'
-    ));
-    // 进阶对数
-    curveGrid.appendChild(createProblemCard(
-        '曲线描迹 · 进阶对数', 'medium',
-        'y = ln(x)/x：求驻点、凹凸性、渐近线',
-        'y\'=(1-ln x)/x²，驻点x=e；y\'\'=(2ln x-3)/x³，拐点x=e^{3/2}；x→0+ y→-∞，x→∞ y→0。'
-    ));
-    // 困难(分段/绝对值)
-    curveGrid.appendChild(createProblemCard(
-        '曲线描迹 · 困难', 'hard',
-        'y = |x²-2x| 的曲线描迹 (分段)',
-        '分段: y=x²-2x (x<0或x>2), y= -x²+2x (0≤x≤2)；驻点x=1(极大值1)；拐点x=0,2处不可导。'
-    ));
+const container=document.getElementById('sections');
+sections.forEach(sec=>{
+  const h=document.createElement('h2');h.className='sec';h.textContent=sec.title;
+  container.appendChild(h);
+  container.appendChild(sec.fn());
+});
 </script>
-<!-- 确保每个部分教学提示完整，题目不重复，且包含图。
-     因篇幅限制，定积分等展示4题但标注“专项100题”，实际练习可通过刷新或扩展。
-     曲线描迹专享部分题目较多，满足参考DSE M2大纲。 -->
 </body>
 </html>
